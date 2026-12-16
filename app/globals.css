@@ -1,112 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fbf6ee;
-  --ink: #2b211d;
-  --blush: #f3d9d3;
-  --maroon: #7a0f25;
-  --card: #fffdf9;
-  --line: #e8dccd;
-  --foot: #2f2521;
-  --footink: #f6ece0;
+  --bg: #f8f3ed;
+  --ink: #302321;
+  --brown: #66534b;
+  --blush: #e8d5cd;
+  --rose: #b77c80;
+  --maroon: #84263d;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d1613;
-    --ink: #f6ece0;
-    --blush: #4a2f2d;
-    --maroon: #d4506b;
-    --card: #2a201c;
-    --line: #3e312b;
-    --foot: #120d0b;
-    color-scheme: dark;
-  }
-}
-
-/* Tailwind v4: theme lives in CSS (replaces tailwind.config.ts) */
 @theme inline {
   --color-bg: var(--bg);
   --color-ink: var(--ink);
+  --color-brown: var(--brown);
   --color-blush: var(--blush);
+  --color-rose: var(--rose);
   --color-maroon: var(--maroon);
-  --color-card: var(--card);
-  --color-line: var(--line);
-  --color-foot: var(--foot);
-  --color-footink: var(--footink);
+  --color-burgundy: #84263d;
+  --color-ivory: #f8f3ed;
+  --color-espresso: #302321;
 
-  --font-display: var(--font-chewy), cursive;
   --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-}
+  --font-sans: var(--font-dm), system-ui, sans-serif;
 
-html {
-  scroll-behavior: smooth;
-}
+  --animate-drop: drop 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  overflow-x: hidden;
-}
-
-/* ---------- Animations ---------- */
-@keyframes up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes drop {
-  from { opacity: 0; transform: translateY(-16px); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes float {
-  50% { translate: 0 -12px; }
-}
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
-}
-
-@utility anim-up {
-  opacity: 0;
-  animation: up 0.7s forwards;
-}
-@utility anim-drop {
-  animation: drop 0.7s both;
-}
-@utility anim-float {
-  animation: float 6s ease-in-out infinite;
-}
-@utility anim-draw {
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 1400;
-  animation: draw 2.2s 0.5s ease forwards;
-}
-
-/* Navbar underline hover */
-@layer components {
-  .nav-link {
-    position: relative;
-  }
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    height: 2px;
-    width: 0;
-    background: var(--maroon);
-    transition: width 0.3s;
-  }
-  .nav-link:hover::after {
-    width: 100%;
+  @keyframes drop {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
   }
 }
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .anim-up { opacity: 1; }
-  .anim-draw { stroke-dashoffset: 0; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

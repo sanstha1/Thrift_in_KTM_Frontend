@@ -1,68 +1,86 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const outfits = [
+  { src: "/images/cloth.png", alt: "Blue floral dress", cls: "h-48 md:h-64" },
+  { src: "/images/cloth3.png", alt: "Black shimmer gown", cls: "h-56 md:h-80" },
+  { src: "/images/cloth2.png", alt: "Black top and skirt set", cls: "h-44 md:h-60" },
+];
 
 export default function Hero() {
+  const track = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = track.current;
+      if (!el) return;
+      const { top, height } = el.getBoundingClientRect();
+      const progress = -top / (height - window.innerHeight);
+      if (window.scrollY < 40) setShown(0);
+      else if (progress < 0.2) setShown(1);
+      else if (progress < 0.5) setShown(2);
+      else setShown(3);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <section id="top" className="relative mx-auto h-[clamp(520px,92vw,660px)] max-w-225">
-      {/* Blue dress - top left */}
-      <Image
-        src="/images/hero-dress-blue.png"
-        alt="Blue ruffled dress"
-        width={300}
-        height={450}
-        priority
-        className="anim-float absolute left-0 top-[2%] h-auto w-[26%] rotate-[-8deg] drop-shadow-xl"
-      />
+    <section>
+      <div className="overflow-hidden">
+        <div className="animate-drop">
+          <div className="bg-burgundy px-4 pb-6 pt-8 text-ivory">
+            <h1 className="mx-auto w-fit text-4xl font-extrabold uppercase leading-tight tracking-tight sm:text-5xl md:text-6xl">
+              <span className="block">
+                <span className="text-blush">Thrift</span> <span className="text-[0.85em]">more.</span>
+              </span>
+              <span className="block pl-16 md:pl-40">
+                <span className="text-[0.85em]">Spend</span> less.
+              </span>
+            </h1>
+          </div>
+          <svg
+            viewBox="0 0 100 10"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="block h-12 w-full fill-burgundy md:h-20"
+          >
+            <path d="M0 0H100V2Q50 18 0 2Z" />
+          </svg>
+        </div>
+      </div>
 
-      {/* Title */}
-      <h1 className="absolute left-[24%] top-[6%] font-display text-[clamp(40px,9vw,74px)] font-normal leading-[1.05]">
-        <span className="anim-up block">Thrift</span>
-        <span className="anim-up block pl-[12%] [animation-delay:.2s]">In</span>
-        <span className="anim-up block [animation-delay:.4s]">KTM</span>
-      </h1>
-
-      {/* Magazine cutout */}
-      <Image
-        src="/images/hero-magazine.png"
-        alt="Magazine cover"
-        width={300}
-        height={400}
-        priority
-        className="anim-float absolute left-[51%] top-[7%] h-auto w-[30%] rotate-[4deg] drop-shadow-2xl [animation-duration:5s]"
-      />
-
-      {/* Brush swirl (draws itself) */}
-      <svg
-        className="pointer-events-none absolute left-0 top-[25%] h-1/2 w-full"
-        viewBox="0 0 900 330"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          className="anim-draw"
-          d="M560 20 C700 90 620 190 470 190 C300 190 120 210 20 320"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* Discover more for Less */}
-      <h2 className="absolute left-[6%] top-1/2 font-display text-[clamp(38px,8.6vw,72px)] font-normal leading-[1.05]">
-        <span className="anim-up block [animation-delay:.9s]">Discover</span>
-        <span className="anim-up block [animation-delay:1.1s]">more</span>
-        <span className="anim-up block text-ink/60 [animation-delay:1.3s]">for Less</span>
-      </h2>
-
-      {/* Red gown - bottom right */}
-      <Image
-        src="/images/hero-dress-red.png"
-        alt="Red flowing gown"
-        width={300}
-        height={450}
-        priority
-        className="anim-float absolute bottom-[2%] right-[2%] h-auto w-[32%] rotate-6 drop-shadow-xl [animation-duration:7s] [animation-direction:reverse]"
-      />
+      <div ref={track} className="h-[220vh] motion-reduce:h-auto">
+        <div className="sticky top-0 flex h-svh items-center justify-center px-4 motion-reduce:static motion-reduce:h-auto motion-reduce:pb-16">
+          <div className="flex items-end justify-center">
+            {outfits.map((o, i) => (
+              <div
+                key={o.src}
+                className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 ${
+                  i < shown ? "translate-y-0 opacity-100" : "-translate-y-40 opacity-0"
+                }`}
+              >
+                <Image
+                  src={o.src}
+                  alt={o.alt}
+                  width={300}
+                  height={500}
+                  priority
+                  className={`w-auto object-contain drop-shadow-md ${o.cls}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
