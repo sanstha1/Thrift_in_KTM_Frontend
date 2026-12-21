@@ -3,27 +3,39 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header className="bg-burgundy text-ivory">
-      <nav className="mx-auto flex max-w-250 items-center justify-between border-b border-ivory/40 px-4 py-4 md:px-8">
-        <Link href="/">
+    <header className="relative z-20 bg-burgundy text-ivory">
+      <nav className="mx-auto flex max-w-[1000px] items-center justify-between px-[18px] py-3.5">
+        <Link href="/" aria-label="Thrift in KTM home">
           <Image
             src="/images/logo.png"
-            alt="Thrift in KTM home"
-            width={48}
-            height={48}
-            className="h-12 w-12 rounded-full object-cover"
+            alt="Thrift in KTM logo"
+            width={40}
+            height={40}
+            className="h-[40px] w-[40px] rounded-full object-cover"
           />
         </Link>
-        <div className="flex items-center gap-6 text-sm font-medium">
-          <Link href="/shop" className="underline-offset-4 hover:underline">Shop</Link>
-          <Link href="/about" className="underline-offset-4 hover:underline">About Us</Link>
+
+        <div className="flex items-center gap-5 text-sm">
+          <Link href="/shop" className="nav-link">Shop</Link>
+          <Link href="/about" className="nav-link">About Us</Link>
           <Link
-            href="/wishlist"
-            aria-label="Wishlist"
-            className="grid h-8 w-8 place-items-center rounded-lg bg-ivory text-burgundy hover:bg-blush"
+            href="/cart"
+            aria-label="Bag"
+            className="transition-transform duration-200 hover:-rotate-6 hover:scale-110"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" />
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="block"
+            >
+              <path d="M5 8h14l-1 12H6L5 8z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
             </svg>
           </Link>
         </div>

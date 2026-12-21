@@ -4,86 +4,166 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 const items = [
-  { name: "Dress", size: "Free Size", price: 1000, image: "/images/black-gown.png" },
-  { name: "Floral Dress", size: "Free Size", price: 900, image: "/images/blue-dress.png" },
-  { name: "Two-piece Set", size: "Free Size", price: 800, image: "/images/black-set.png" },
+  { src: "/images/cloth.png", name: "Dress", size: "Free Size", price: "Rs.1000" },
+  { src: "/images/cloth3.png", name: "Gown", size: "Free Size", price: "Rs.1500" },
+  { src: "/images/cloth2.png", name: "Co-ord Set", size: "Free Size", price: "Rs.1200" },
 ];
+
+function Triangle({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-ivory">
+      <path d={dir === "left" ? "M16 4v16L5 12z" : "M8 4v16l11-8z"} />
+    </svg>
+  );
+}
 
 export default function Discover() {
   const [index, setIndex] = useState(0);
-  const [liked, setLiked] = useState<string[]>([]);
-  const [dx, setDx] = useState(0);
-  const start = useRef<number | null>(null);
-  const item = items[index];
-  const isLiked = liked.includes(item.name);
+  const [liked, setLiked] = useState<boolean[]>(items.map(() => false));
+  const startX = useRef<number | null>(null);
 
-  const go = (step: number) => setIndex((i) => (i + step + items.length) % items.length);
-  const end = () => {
-    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
-    start.current = null;
-    setDx(0);
-  };
-  const arrow = "p-2 text-2xl text-ivory hover:text-rose";
+  const go = (d: number) => setIndex((i) => (i + d + items.length) % items.length);
+  const toggle = (i: number) => setLiked((l) => l.map((v, k) => (k === i ? !v : v)));
 
   return (
-    <section className="bg-burgundy text-ivory">
-      <div className="mx-auto grid max-w-250 items-center gap-10 px-6 py-16 md:grid-cols-2">
-        <h2 className="font-serif text-4xl font-bold leading-snug md:text-5xl">
-          Discover Your <span className="text-blush">Style</span>, Not a Bigger Price Tag.
-        </h2>
+    <section className="relative">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="rough">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
+        </filter>
+      </svg>
 
-        <div className="flex flex-col items-center gap-6">
-          <div className="flex items-center gap-4">
-            <button onClick={() => go(-1)} aria-label="Previous item" className={arrow}>◀</button>
-            <div className="relative h-64 w-44">
-              <div className="absolute inset-0 rotate-6 border border-blush bg-ivory" />
-              <div className="absolute inset-0 rotate-3 border border-blush bg-ivory shadow" />
-              <article
-                onPointerDown={(e) => {
-                  if ((e.target as HTMLElement).closest("button")) return;
-                  start.current = e.clientX;
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                }}
-                onPointerMove={(e) => start.current !== null && setDx(e.clientX - start.current)}
-                onPointerUp={end}
-                onPointerCancel={end}
-                style={{ transform: `translateX(${dx}px) rotate(${dx / 20}deg)` }}
-                className="relative flex h-full cursor-grab touch-pan-y select-none flex-col border border-blush bg-ivory p-3 text-espresso active:cursor-grabbing"
+      <svg
+        viewBox="0 0 100 10"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="block h-8 w-full fill-burgundy md:h-14"
+      >
+        <path d="M0 10V4Q12.5 0 25 4T50 4T75 4T100 4V10Z" />
+      </svg>
+
+      <div className="-my-px bg-burgundy text-ivory">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-8 md:grid-cols-2 md:py-14">
+          <h2 className="font-serif text-4xl font-bold leading-tight md:text-5xl">
+            <span className="block">Discover Your</span>
+            <span className="block">
+              <span className="bg-linear-to-r from-[#e8a0a0] to-ivory bg-clip-text text-5xl text-transparent md:text-6xl">
+                Style
+              </span>
+              , Not a
+            </span>
+            <span className="block">Bigger Price Tag.</span>
+          </h2>
+
+          <div className="flex flex-col items-center">
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Previous"
+                className="p-2 transition-transform hover:scale-125"
               >
-                <div className="text-right">
-                  <h3 className="font-bold">{item.name}</h3>
-                  <p className="text-xs">{item.size}</p>
-                </div>
-                <div className="relative flex-1">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    sizes="176px"
-                    draggable={false}
-                    className="object-contain object-left"
-                  />
-                </div>
-                <div className="flex items-center justify-between">
-                  <p className="font-bold text-burgundy">Rs.{item.price}</p>
-                  <button
-                    onClick={() =>
-                      setLiked((l) => (isLiked ? l.filter((n) => n !== item.name) : [...l, item.name]))
-                    }
-                    aria-label="Add to wishlist"
-                    aria-pressed={isLiked}
-                    className="text-xl text-burgundy"
-                  >
-                    {isLiked ? "♥" : "♡"}
-                  </button>
-                </div>
-              </article>
+                <Triangle dir="left" />
+              </button>
+
+              <div
+                className="relative h-[340px] w-[240px] touch-pan-y select-none sm:w-[260px]"
+                onPointerDown={(e) => {
+                  startX.current = e.clientX;
+                }}
+                onPointerUp={(e) => {
+                  if (startX.current === null) return;
+                  const delta = e.clientX - startX.current;
+                  if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
+                  startX.current = null;
+                }}
+              >
+                {items.map((item, i) => {
+                  const depth = (i - index + items.length) % items.length;
+                  return (
+                    <div
+                      key={item.src}
+                      className="absolute inset-0 transition-all duration-500 ease-out"
+                      style={{
+                        zIndex: items.length - depth,
+                        transform: `translate(${depth * 16}px, ${depth * -8}px) rotate(${depth * 4}deg)`,
+                      }}
+                    >
+                      <div
+                        className="absolute inset-1 bg-card shadow-lg"
+                        style={{ filter: "url(#rough)" }}
+                      />
+                      <div
+                        className={`relative flex h-full flex-col p-5 text-ink transition-opacity duration-300 ${
+                          depth === 0 ? "opacity-100" : "opacity-0"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <p className="font-bold">{item.name}</p>
+                            <p className="text-xs text-ink/50">{item.size}</p>
+                          </div>
+                        </div>
+                        <div className="flex flex-1 items-center justify-center">
+                          <Image
+                            src={item.src}
+                            alt={item.name}
+                            width={200}
+                            height={300}
+                            className="h-44 w-auto object-contain drop-shadow-md"
+                            draggable={false}
+                          />
+                        </div>
+                        <div className="flex items-end justify-between">
+                          <p className="text-sm font-semibold text-burgundy">{item.price}</p>
+                          <button
+                            type="button"
+                            onClick={() => toggle(i)}
+                            aria-label="Wishlist"
+                            className="transition-transform hover:scale-125"
+                          >
+                            <svg
+                              width="22"
+                              height="22"
+                              viewBox="0 0 24 24"
+                              strokeWidth="2"
+                              stroke="currentColor"
+                              className={liked[i] ? "fill-burgundy text-burgundy" : "fill-none"}
+                            >
+                              <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Next"
+                className="p-2 transition-transform hover:scale-125"
+              >
+                <Triangle dir="right" />
+              </button>
             </div>
-            <button onClick={() => go(1)} aria-label="Next item" className={arrow}>▶</button>
+
+            <p className="mt-6 text-xs text-ivory/60">Drag Me &rarr;</p>
           </div>
-          <p className="text-sm text-blush">Drag me →</p>
         </div>
       </div>
+
+      <svg
+        viewBox="0 0 100 10"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="block h-8 w-full fill-burgundy md:h-14"
+      >
+        <path d="M0 0V6Q12.5 10 25 6T50 6T75 6T100 6V0Z" />
+      </svg>
     </section>
   );
 }

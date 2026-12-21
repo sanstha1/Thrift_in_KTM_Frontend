@@ -3,7 +3,7 @@ export default function Why() {
     <section className="relative flex flex-col items-center gap-8 py-12 md:flex-row md:py-20">
       <div
         aria-hidden="true"
-        className="grid h-56 w-40 shrink-0 place-items-center self-start rounded-r-full bg-burgundy font-serif text-8xl font-bold text-ivory md:h-80 md:w-56"
+        className="grid h-70 w-50 shrink-0 place-items-center self-start rounded-r-full bg-burgundy font-serif text-8xl font-bold text-ivory md:h-80 md:w-56"
       >
         !?
       </div>
