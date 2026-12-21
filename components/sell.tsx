@@ -1,85 +1,101 @@
-
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function Sell() {
-  const [position, setPosition] = useState({
-    x: 0,
-    y: 0,
-    rotate: 0,
-  });
   const [visible, setVisible] = useState(false);
+
+  const mouseX = useSpring(useMotionValue(0), {
+    stiffness: 120,
+    damping: 30,
+  });
+
+  const mouseY = useSpring(useMotionValue(0), {
+    stiffness: 120,
+    damping: 30,
+  });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-
-    setPosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      rotate: (e.clientX - rect.left - rect.width / 2) / 18,
-    });
+    mouseX.set(e.clientX - rect.left + 20);
+    mouseY.set(e.clientY - rect.top + 20);
   };
 
   return (
     <section
       id="sell"
-      className="relative bg-bg px-6 py-36"
+      className="bg-bg px-6 py-16 md:py-20"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
     >
-      {/* Cursor-following cloth */}
-      <div
-        className={`pointer-events-none absolute left-0 top-0 z-20 hidden md:block ${
-          visible ? "opacity-100" : "opacity-0"
-        }`}
-        style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%) rotate(${position.rotate}deg)`,
-          transition: "opacity 200ms ease",
-        }}
-      >
-        <Image
-          src="/images/cloth.png"
-          alt=""
-          width={120}
-          height={120}
-          className="h-24 w-24 object-contain drop-shadow-xl"
-        />
-      </div>
+      <div className="relative mx-auto flex min-h-[400px] max-w-6xl flex-col items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-burgundy via-burgundy to-[#743044] px-6 py-20 text-center text-ivory md:min-h-[440px]">
+        <motion.div
+          className="pointer-events-none absolute left-0 top-[-50] z-20 hidden h-25 w-18 md:block"
+          style={{
+            x: mouseX,
+            y: mouseY,
+            opacity: visible ? 1 : 0,
+          }}
+          animate={{ rotate: visible ? -8 : 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <Image
+            src="/images/cloth.png"
+            alt=""
+            fill
+            sizes="90px"
+            className="object-contain drop-shadow-xl"
+          />
+        </motion.div>
 
-      <div className="mx-auto flex min-h-[300px] max-w-6xl flex-col items-start justify-between gap-10 rounded-lg bg-blush p-10 outline outline-1 -outline-offset-12 outline-burgundy/30 md:flex-row md:items-center md:p-16">
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-xs font-medium uppercase tracking-[0.2em] text-ivory/75"
+        >
+          Sell with Thrift in KTM
+        </motion.p>
 
-        <div className="max-w-lg">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-burgundy">
-            Thrift in KTM
-          </p>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-6 max-w-2xl font-serif text-4xl font-medium leading-tight md:text-5xl"
+        >
+          Have something to pass on?
+        </motion.h2>
 
-          <h2 className="font-serif text-3xl font-extrabold uppercase leading-tight text-ink md:text-4xl">
-            Got clothes to pass on?
-            <br />
-            Sell with us.
-          </h2>
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="mt-5 max-w-xl text-sm leading-6 text-ivory/85 md:text-base"
+        >
+          Have clothes, shoes or accessories you no longer wear?
+          We'd love to help them find a new owner.
+        </motion.p>
 
-          <div className="mt-4 h-px w-14 bg-burgundy/50" />
-
-          <p className="mt-5 text-base leading-relaxed text-ink/70">
-            Have pre-loved clothes, shoes or accessories in good condition?
-            We'd love to hear from you. Connect with Thrift in KTM and let
-            your pieces find their next owner.
-          </p>
-        </div>
-
-        <a
+        <motion.a
           href="https://www.instagram.com/thrift_inktm"
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 rounded bg-burgundy px-10 py-5 text-base font-semibold text-ivory transition-all hover:-translate-y-1 hover:opacity-90"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.97 }}
+          className="mt-8 inline-flex items-center justify-center rounded-md bg-ivory px-32 py-3 text-base font-semibold text-burgundy transition-colors hover:bg-blush"
         >
-          Get in touch with us ↗
-        </a>
-
+          Get in touch ↗
+        </motion.a>
       </div>
     </section>
   );
