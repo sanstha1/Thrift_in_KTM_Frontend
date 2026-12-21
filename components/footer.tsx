@@ -93,7 +93,7 @@ export default function Footer() {
         alt=""
         width={1600}
         height={420}
-        className="mx-auto mt-10 h-auto w-full max-w-5xl"
+        className="mx-auto mt-10 h-auto w-full max-w-5xl brightness-150"
       />
 
       <div className="border-t border-ivory/15 px-6 py-5 text-center text-xs text-ivory/60">
