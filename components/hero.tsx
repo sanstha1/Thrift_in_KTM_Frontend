@@ -93,24 +93,26 @@ export default function Hero() {
                       i < shown ? "translate-y-0 opacity-100" : "-translate-y-40 opacity-0"
                     }`}
                   >
-                    <svg
-                      viewBox="0 0 100 44"
-                      aria-hidden="true"
-                      className="h-11 w-24 fill-none stroke-burgundy"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M43 9C43 0 57 0 56 9C55 15 50 14 50 22L14 42H86L50 22" />
-                    </svg>
-                    <Image
-                      src={o.src}
-                      alt={o.alt}
-                      width={300}
-                      height={500}
-                      priority
-                      className={`w-full object-contain object-top drop-shadow-md ${o.cls}`}
-                    />
+                    <div className={`flex w-full flex-col items-center ${i < shown ? "anim-sway" : ""}`}>
+                      <svg
+                        viewBox="0 0 100 44"
+                        aria-hidden="true"
+                        className="h-11 w-24 fill-none stroke-burgundy"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M43 9C43 0 57 0 56 9C55 15 50 14 50 22L14 42H86L50 22" />
+                      </svg>
+                      <Image
+                        src={o.src}
+                        alt={o.alt}
+                        width={300}
+                        height={500}
+                        priority
+                        className={`w-full object-contain object-top drop-shadow-md ${o.cls}`}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>

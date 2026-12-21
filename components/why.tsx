@@ -2,7 +2,7 @@ export default function Why() {
   return (
     <section id="why" className="bg-bg px-6 py-16 md:py-24">
       <div className="mx-auto grid max-w-5xl items-center gap-14 md:grid-cols-[2fr_3fr] md:gap-20">
-        <div className="relative mx-auto w-64 -rotate-3 pt-16">
+        <div className="relative mx-auto w-64 -rotate-3 pt-16 hover:anim-swing">
           <svg
             viewBox="0 0 100 120"
             aria-hidden="true"

@@ -24,13 +24,13 @@ export default function Founder() {
           </div>
         </div>
 
-        <div className="relative min-h-[28rem] md:min-h-[36rem]">
+        <div className="relative min-h-[28rem] overflow-hidden md:min-h-[36rem]">
           <Image
             src="/images/founder.jpeg"
             alt="Pabina Shrestha, founder of Thrift in KTM"
             fill
             sizes="(min-width: 768px) 60vw, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-700 hover:scale-105"
           />
         </div>
       </div>
