@@ -39,7 +39,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (reduceMotion) {
-      setShown(3);
+      setShown(outfits.length);
       return;
     }
 
@@ -119,8 +119,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="mx-auto mt-6 flex max-w-xl flex-col items-center"
             >
-              <p className="text-center text-sm leading-relaxed text-ivory/80 md:text-base">
-              </p>
+              <p className="text-center text-sm leading-relaxed text-ivory/80 md:text-base"></p>
 
               <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
                 <motion.a
@@ -154,9 +153,7 @@ export default function Hero() {
                 </motion.a>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-ivory/20 pt-5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ivory/70 sm:gap-x-8 md:text-[10px]">
-
-              </div>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-ivory/20 pt-5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ivory/70 sm:gap-x-8 md:text-[10px]"></div>
 
               <motion.a
                 href="#clothing-showcase"
