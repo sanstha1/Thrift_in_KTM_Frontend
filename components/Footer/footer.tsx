@@ -1,5 +1,7 @@
+
 import Image from "next/image";
 import Link from "next/link";
+import FooterWordmark from "./footerwordmark";
 
 const links = [
   { label: "Home", href: "/" },
@@ -69,15 +71,12 @@ export default function Footer() {
               className="mt-6 inline-flex items-center gap-2 border-b border-ivory/50 pb-2 text-sm font-medium transition-colors hover:border-ivory hover:text-white"
             >
               Follow us on Instagram
-              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <div className="mt-16 overflow-hidden border-t border-ivory/15 pt-8">
-          <p className="whitespace-nowrap text-center font-serif text-[clamp(3.5rem,12vw,10rem)] font-bold uppercase leading-none tracking-[-0.07em] text-ivory/[0.12]">
-            Thrift in KTM
-          </p>
+          <FooterWordmark />
         </div>
 
         <div className="mt-8 flex justify-center border-t border-ivory/15 pt-6 text-center text-xs text-ivory/50">
