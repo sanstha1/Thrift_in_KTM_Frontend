@@ -94,7 +94,7 @@ export default function Sell() {
           whileTap={{ scale: 0.97 }}
           className="mt-8 inline-flex items-center justify-center rounded-md bg-ivory px-32 py-3 text-base font-semibold text-burgundy transition-colors hover:bg-blush"
         >
-          Get in touch ↗
+          Get in touch
         </motion.a>
       </div>
     </section>

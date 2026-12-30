@@ -11,25 +11,20 @@ import {
 } from "framer-motion";
 import { useRef, useState } from "react";
 
-const INSTAGRAM_URL = "https://instagram.com/thrift_inktm";
-
 const steps = [
   {
-    tag: "Pick",
     title: "Browse the collection",
     description: "Scroll through and find the piece you want.",
     image: "/how/browse.webp",
     alt: "Browsing clothes in the shop",
   },
   {
-    tag: "Send",
     title: "Message us on Instagram",
     description: "Take a screenshot of it and send it to our page.",
     image: "/how/message.webp",
     alt: "Sending a screenshot on Instagram",
   },
   {
-    tag: "Wear",
     title: "Get it delivered",
     description:
       "Cash on delivery in Kathmandu, Bhaktapur and Lalitpur, or pick it up yourself. No cancellations or returns.",
@@ -38,18 +33,17 @@ const steps = [
   },
 ];
 
-const SNAKE =
-  "M50 0 C50 8 90 14 90 25 C90 36 50 42 50 50 C50 58 10 64 10 75 C10 86 50 92 50 100";
-
-const TAG_SHAPE = "[clip-path:polygon(50%_0,100%_22%,100%_100%,0_100%,0_22%)]";
+const ease = [0.22, 1, 0.36, 1] as const;
 
 function Slide({
   step,
   index,
+  active,
   progress,
 }: {
   step: (typeof steps)[number];
   index: number;
+  active: number;
   progress: MotionValue<number>;
 }) {
   const reduceMotion = useReducedMotion();
@@ -57,22 +51,35 @@ function Slide({
 
   const y = useTransform(progress, (value) => {
     if (index === 0) return "0%";
-    if (reduceMotion) return value >= end ? "0%" : "100%";
 
-    const amount = Math.min(1, Math.max(0, (value - (end - 0.14)) / 0.14));
+    if (reduceMotion) {
+      return value >= end ? "0%" : "100%";
+    }
+
+    const amount = Math.min(
+      1,
+      Math.max(0, (value - (end - 0.12)) / 0.12)
+    );
 
     return `${(1 - amount) * 100}%`;
   });
 
   return (
-    <motion.div style={{ y }} className="absolute inset-0 bg-blush">
-      <Image
-        src={step.image}
-        alt={step.alt}
-        fill
-        sizes="(max-width: 767px) 100vw, 50vw"
-        className="object-contain p-4 md:p-8"
-      />
+    <motion.div
+      style={{ y, zIndex: index }}
+      aria-hidden={active !== index}
+      className="absolute inset-0 flex items-center justify-center bg-bg"
+    >
+      <div className="relative h-full w-full md:h-full md:w-full">
+        <Image
+          src={step.image}
+          alt={step.alt}
+          fill
+          loading="eager"
+          sizes="(max-width: 767px) 100vw, 50vw"
+          className="object-contain"
+        />
+      </div>
     </motion.div>
   );
 }
@@ -80,6 +87,7 @@ function Slide({
 export default function HowItWorks() {
   const area = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: area,
@@ -87,20 +95,18 @@ export default function HowItWorks() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setActive(
-      Math.min(steps.length - 1, Math.floor(value * steps.length))
+    const next = Math.min(
+      steps.length - 1,
+      Math.max(0, Math.floor(value * steps.length))
     );
+
+    setActive(next);
   });
 
-  const clipPath = useTransform(
+  const lineProgress = useTransform(
     scrollYProgress,
     [0, 1 / 3, 2 / 3, 1],
-    [
-      "inset(-4px -8px 100% -8px)",
-      "inset(-4px -8px 50% -8px)",
-      "inset(-4px -8px 0% -8px)",
-      "inset(-4px -8px 0% -8px)",
-    ]
+    [0, 0.5, 1, 1]
   );
 
   return (
@@ -109,134 +115,132 @@ export default function HowItWorks() {
       aria-labelledby="how-it-works-heading"
       className="bg-bg"
     >
-      <div ref={area} className="relative h-[320vh]">
+      <div
+        ref={area}
+        className="relative h-[400svh] motion-reduce:h-[300svh]"
+      >
         <div className="sticky top-0 h-svh overflow-hidden">
-          <div className="flex h-full flex-col md:grid md:grid-cols-2">
-            <div className="px-6 py-6 md:self-center md:justify-self-end md:pr-16 lg:w-full lg:max-w-lg">
-              <h2
-                id="how-it-works-heading"
-                className="font-serif text-3xl font-bold text-ink md:text-5xl"
-              >
-                How it works
-              </h2>
-
-              <p className="mt-2 text-ink/80 md:mt-4">
-                Found something you love? Here’s how to make it yours.
-              </p>
-
-              <div className="mt-6 flex gap-6 md:mt-14">
-                <div
-                  aria-hidden="true"
-                  className="relative my-8 h-44 w-16 shrink-0 md:my-10 md:h-80"
+          <div className="mx-auto flex h-full max-w-[1440px] flex-col md:grid md:grid-cols-2">
+            <div className="flex shrink-0 flex-col px-6 pb-6 pt-8 md:h-full md:justify-center md:px-12 md:py-10 lg:px-16 xl:pl-24">
+              <div>
+                <h2
+                  id="how-it-works-heading"
+                  className="font-serif text-3xl font-bold leading-tight tracking-tight text-ink md:text-5xl lg:text-6xl"
                 >
-                  <svg
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="none"
-                    className="absolute inset-0 size-full overflow-visible text-burgundy/30"
-                  >
-                    <path
-                      d={SNAKE}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeDasharray="6 6"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
+                  How it works
+                </h2>
 
-                  <motion.svg
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="none"
-                    style={{ clipPath }}
-                    className="absolute inset-0 size-full overflow-visible text-burgundy"
-                  >
-                    <path
-                      d={SNAKE}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={4}
-                      strokeLinecap="round"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </motion.svg>
+                <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-ink/75 md:mt-6 md:text-base lg:text-lg">
+                  Found something you love? Here’s how to make it yours.
+                </p>
+              </div>
 
-                  {steps.map((step, index) => (
-                    <span
-                      key={step.tag}
-                      className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
-                      style={{
-                        top: `${(index / (steps.length - 1)) * 100}%`,
-                      }}
-                    >
-                      <span
-                        className={`relative block h-14 w-12 transition-transform duration-300 md:h-20 md:w-16 ${
-                          active === index ? "scale-110" : ""
-                        }`}
+              <div className="relative mt-8 md:mt-[clamp(2.5rem,7vh,5rem)]">
+                <ol className="relative flex flex-col gap-5 md:gap-[clamp(2rem,5.5vh,4.5rem)]">
+                  {steps.map((step, index) => {
+                    const isActive = active === index;
+                    const isComplete = active > index;
+                    const isLast = index === steps.length - 1;
+
+                    return (
+                      <li
+                        key={step.title}
+                        aria-current={
+                          isActive ? "step" : undefined
+                        }
+                        className="relative flex items-start gap-4 md:gap-6"
                       >
-                        <span
-                          className={`absolute inset-0 transition-colors duration-300 ${TAG_SHAPE} ${
-                            index <= active ? "bg-burgundy" : "bg-blush"
-                          }`}
-                        />
-                        <span className="absolute left-1/2 top-2 size-2 -translate-x-1/2 rounded-full bg-bg md:top-3" />
-                        <span
-                          className={`absolute inset-x-0 bottom-2 text-center font-serif text-sm font-bold md:bottom-4 md:text-base ${
-                            index <= active ? "text-ivory" : "text-burgundy"
+                        {!isLast && (
+                          <div
+                            aria-hidden="true"
+                            className="absolute bottom-[-1.25rem] left-[17px] top-[18px] w-px bg-line md:bottom-[calc(-1*clamp(2rem,5.5vh,4.5rem))] md:left-[23px] md:top-6"
+                          >
+                            <motion.div
+                              initial={false}
+                              animate={{
+                                scaleY: isComplete ? 1 : 0,
+                              }}
+                              transition={{
+                                duration: reduceMotion ? 0 : 0.5,
+                                ease,
+                              }}
+                              className="absolute inset-0 origin-top bg-burgundy"
+                            />
+                          </div>
+                        )}
+
+                        <motion.span
+                          initial={false}
+                          animate={{
+                            scale:
+                              isActive && !reduceMotion
+                                ? 1.06
+                                : 1,
+                          }}
+                          transition={{
+                            duration: reduceMotion ? 0 : 0.3,
+                            ease,
+                          }}
+                          className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full border font-sans text-xs font-semibold tabular-nums transition-colors duration-300 md:size-12 md:text-sm ${
+                            isActive
+                              ? "border-burgundy bg-burgundy text-ivory"
+                              : isComplete
+                                ? "border-burgundy bg-bg text-burgundy"
+                                : "border-line bg-bg text-ink/60"
                           }`}
                         >
-                          {step.tag}
-                        </span>
-                      </span>
-                    </span>
-                  ))}
-                </div>
+                          {String(index + 1).padStart(2, "0")}
+                        </motion.span>
 
-                <ol className="grid flex-1 items-center">
-                  {steps.map((step, index) => (
-                    <li
-                      key={step.title}
-                      aria-current={active === index ? "step" : undefined}
-                      className={`col-start-1 row-start-1 transition-all duration-500 motion-reduce:transition-none ${
-                        active === index
-                          ? "translate-y-0 opacity-100"
-                          : "translate-y-4 opacity-0"
-                      }`}
-                    >
-                      <h3 className="text-xl font-semibold text-ink md:text-3xl">
-                        {step.title}
-                      </h3>
-                      <p className="mt-3 max-w-xs leading-relaxed text-ink/80">
-                        {step.description}
-                      </p>
-                    </li>
-                  ))}
+                        <div className="min-w-0 flex-1 pt-1.5 md:pt-2.5">
+                          <h3
+                            className={`font-sans text-lg font-semibold leading-tight tracking-[-0.025em] transition-colors duration-300 md:text-xl lg:text-2xl ${
+                              isActive
+                                ? "text-burgundy"
+                                : "text-ink/65"
+                            }`}
+                          >
+                            {step.title}
+                          </h3>
+
+                          <motion.div
+                            initial={false}
+                            animate={{
+                              height: isActive ? "auto" : 0,
+                              opacity: isActive ? 1 : 0,
+                            }}
+                            transition={{
+                              duration: reduceMotion ? 0 : 0.35,
+                              ease,
+                            }}
+                            aria-hidden={!isActive}
+                            className="overflow-hidden"
+                          >
+                            <p className="max-w-md pb-2 pt-3 font-sans text-sm font-normal leading-relaxed text-ink/75 md:pb-4 md:pt-4 md:text-base">
+                              {step.description}
+                            </p>
+                          </motion.div>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             </div>
 
-            <div className="relative min-h-0 flex-1 overflow-hidden md:h-full">
+            <div className="relative min-h-0 flex-1 overflow-hidden bg-bg md:h-full">
               {steps.map((step, index) => (
                 <Slide
                   key={step.image}
                   step={step}
                   index={index}
+                  active={active}
                   progress={scrollYProgress}
                 />
               ))}
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="px-6 py-12 text-center">
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block rounded-full bg-burgundy px-8 py-4 font-semibold text-ivory transition-colors duration-300 hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
-        >
-          Message us on Instagram
-        </a>
       </div>
     </section>
   );
